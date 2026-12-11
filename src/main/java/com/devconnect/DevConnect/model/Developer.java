@@ -36,7 +36,7 @@ public class Developer {
     private String phoneNumber;
 
     @Column(name = "bio",
-            nullable = false, length = 2000)
+            nullable = false)
     private String bio;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -45,7 +45,7 @@ public class Developer {
             joinColumns = @JoinColumn(name = "developer_id"),
             inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
-    private List<Skill> skills = new ArrayList<>();
+    private List<Skill> skills;
 
     @Column(name = "linkedin_url")
     private String linkedInURL;
@@ -64,24 +64,24 @@ public class Developer {
 
     @OneToMany(mappedBy = "developer", fetch =  FetchType.LAZY)
     @JsonIgnore
-    private List<ProjectMember> projectsEnrolled = new ArrayList<>();
+    private List<ProjectMember> projectsEnrolled;
 
     @OneToMany(mappedBy = "owner", fetch =  FetchType.LAZY)
     @JsonIgnore
-    private List<Project> projectsOwned = new ArrayList<>();
+    private List<Project> projectsOwned;
 
     @Column(name = "years_of_experience")
     private Double yearsOfExperience;
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
-        this.updatedAt = this.createdAt;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
     protected void onUpdate() {
-        this.updatedAt = LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
+        this.updatedAt = LocalDateTime.now();
     }
 
 
@@ -131,11 +131,6 @@ public class Developer {
     }
     public List<Skill> getSkills() {
         return skills;
-    }
-
-    public void setSkills(List<Skill> skills) {
-        this.skills.clear();
-        this.skills.addAll(skills);
     }
 
     public void addSkills(List<Skill> skills) {

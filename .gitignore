@@ -1,8 +1,4 @@
 HELP.md
-data/
-*.log
-.env
-src/main/resources/application-private.properties
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
