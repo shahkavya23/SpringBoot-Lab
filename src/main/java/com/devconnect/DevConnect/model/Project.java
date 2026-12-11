@@ -18,7 +18,7 @@ public class Project {
     @Column(name = "project_title", nullable = false)
     private String projectTitle;
 
-    @Column(name = "description", nullable = false)
+    @Column(name = "description", nullable = false, length = 2000)
     private String description;
 
     @ManyToMany(fetch = FetchType.LAZY)
@@ -27,7 +27,7 @@ public class Project {
             joinColumns = @JoinColumn(name = "project_id"),
             inverseJoinColumns = @JoinColumn(name = "skill_id")
     )
-    private List<Skill> techStack;
+    private List<Skill> techStack = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "owner_id", nullable = false)
@@ -36,16 +36,16 @@ public class Project {
     @Column(name = "github_url")
     private String githubUrl;
 
-    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
-    private List<ProjectMember> members;
+    private List<ProjectMember> members = new ArrayList<>();
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
     }
 
 
@@ -80,10 +80,7 @@ public class Project {
     }
 
     public void setTechStack(List<Skill> techStack) {
-        if(this.techStack == null){
-            this.techStack = new ArrayList<>();
-        }
-
+        this.techStack.clear();
         this.techStack.addAll(techStack);
     }
 
